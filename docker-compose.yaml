@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: postgres_plweb
+    restart: always
+    environment:
+      POSTGRES_USER: airuser
+      POSTGRES_PASSWORD: airpass
+      POSTGRES_DB: football_stats
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - plweb-network
+      
+  pl_app:
+    image: plweb
+    container_name: plweb
+    ports:
+      - "8070:8080"
+    depends_on:
+      - postgres
+    networks:
+      - plweb-network
+volumes:
+  postgres_data:
+
+networks:
+  plweb-network:
+    driver: bridge
